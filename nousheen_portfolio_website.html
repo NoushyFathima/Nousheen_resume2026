@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nousheen Fathima — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1B2A;--navy2:#142030;--teal:#2EC4B6;--teal2:#1a8f87;
+  --cream:#F5F0E8;--muted:#8899AA;--white:#ffffff;
+  --card:#162030;--border:rgba(46,196,182,0.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px);background:rgba(13,27,42,0.85);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--teal);letter-spacing:0.5px}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.25s}
+.nav-links a:hover{color:var(--teal)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(46,196,182,0.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(46,196,182,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:900px}
+.hero-tag{font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.hero-tag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--teal)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);line-height:1.08;margin-bottom:1.5rem;font-weight:700}
+h1 span{color:var(--teal)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:580px;line-height:1.8;margin-bottom:2.5rem;font-weight:300}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:0.85rem 2rem;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all 0.25s;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:none}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--white)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.hero-badges{display:flex;gap:0.75rem;margin-top:3rem;flex-wrap:wrap}
+.badge{padding:0.4rem 1rem;border:1px solid var(--border);border-radius:100px;font-size:0.75rem;color:var(--muted);letter-spacing:0.5px}
+
+/* SECTION */
+section{padding:6rem 3rem}
+.section-label{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem}
+.section-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--teal)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:3rem;line-height:1.15}
+.divider{width:100%;height:1px;background:var(--border);margin:0}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.5rem;transition:border-color 0.25s,transform 0.25s}
+.skill-card:hover{border-color:var(--teal);transform:translateY(-4px)}
+.skill-icon{font-size:1.6rem;margin-bottom:1rem}
+.skill-cat{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem}
+.skill-card h3{font-size:0.95rem;font-weight:500;margin-bottom:0.75rem;color:var(--white)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.skill-tag{font-size:0.72rem;padding:0.25rem 0.6rem;background:rgba(46,196,182,0.08);border:1px solid rgba(46,196,182,0.2);border-radius:2px;color:var(--muted)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:160px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-date{font-size:0.75rem;color:var(--muted);letter-spacing:1px;padding-top:0.25rem;line-height:1.6}
+.exp-company{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem}
+.exp-title{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.3rem}
+.exp-loc{font-size:0.8rem;color:var(--muted);margin-bottom:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.exp-bullets li{font-size:0.88rem;color:#99aabb;line-height:1.7;padding-left:1.2rem;position:relative}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:0.75rem;top:0.1rem}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.75rem;transition:border-color 0.25s}
+.edu-card:hover{border-color:var(--teal)}
+.edu-year{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:0.75rem}
+.edu-deg{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.4rem;line-height:1.35}
+.edu-school{font-size:0.82rem;color:var(--muted)}
+
+/* CONTACT */
+.contact-inner{max-width:640px}
+.contact-info{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.contact-row{display:flex;align-items:center;gap:1rem;font-size:0.9rem;color:var(--muted)}
+.contact-row a{color:var(--muted);text-decoration:none;transition:color 0.2s}
+.contact-row a:hover{color:var(--teal)}
+.contact-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);min-width:80px}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:0.78rem;color:var(--muted)}
+
+/* ANIMATE */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:700px){
+  nav{padding:1rem 1.5rem}.nav-links{gap:1.2rem}
+  .hero,.section{padding-left:1.5rem;padding-right:1.5rem}
+  .exp-item{grid-template-columns:1fr}.exp-date{padding-top:0}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">NF</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner fade-in">
+    <p class="hero-tag">Software Developer · Toronto, ON</p>
+    <h1>Nousheen<br><span>Fathima</span></h1>
+    <p class="hero-sub">I build reliable, maintainable software across the full development lifecycle — from database design and backend logic to deployment — with 6+ years of experience in Java, C#/.NET, Python, and cloud platforms.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Open Work Permit</span>
+      <span class="badge">York University — Cybersecurity 2025</span>
+      <span class="badge">York University — Cloud Operations 2024</span>
+      <span class="badge">Available Immediately</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label fade-in">What I Bring</p>
+  <h2 class="section-title fade-in">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <p class="skill-cat">Languages & OOP</p>
+      <h3>Core Development</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span><span class="skill-tag">C#/.NET</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">XML</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔧</div>
+      <p class="skill-cat">Frameworks & Patterns</p>
+      <h3>Architecture</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span><span class="skill-tag">REST APIs</span><span class="skill-tag">OOP</span><span class="skill-tag">Design Patterns</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🗄️</div>
+      <p class="skill-cat">Databases</p>
+      <h3>Data & Storage</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Server</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Oracle</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">☁️</div>
+      <p class="skill-cat">Cloud & DevOps</p>
+      <h3>Infrastructure</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS</span><span class="skill-tag">Azure</span><span class="skill-tag">GCP</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🧪</div>
+      <p class="skill-cat">Quality</p>
+      <h3>Testing & QA</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Unit Testing</span><span class="skill-tag">Integration Tests</span><span class="skill-tag">Debugging</span><span class="skill-tag">Performance Tuning</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📋</div>
+      <p class="skill-cat">Process</p>
+      <h3>Tools & Agile</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span><span class="skill-tag">JIRA</span><span class="skill-tag">Scrum</span><span class="skill-tag">Confluence</span><span class="skill-tag">Power BI</span><span class="skill-tag">Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-in">Career</p>
+  <h2 class="section-title fade-in">Professional Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Jan 2024 — Present</div>
+      <div>
+        <p class="exp-company">Um Al Qura School · Toronto, ON</p>
+        <h3 class="exp-title">IT Coordinator & Software Developer</h3>
+        <p class="exp-loc">Full-time</p>
+        <ul class="exp-bullets">
+          <li>Designed, developed, and deployed a full-stack school management application used for daily operations, improving efficiency and reducing manual administrative tasks.</li>
+          <li>Developed and enhanced application features, improving usability and system performance.</li>
+          <li>Implemented structured application workflows and basic REST-style interactions to support system functionality.</li>
+          <li>Wrote clean, maintainable, and well-documented code following development best practices.</li>
+          <li>Reduced repeat technical issues by ~25–30% through improved system design and documentation.</li>
+          <li>Collaborated with stakeholders to gather requirements and deliver system improvements.</li>
+          <li>Supported application functionality and system operations, ensuring stability and consistent performance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Feb 2025 — Apr 2025</div>
+      <div>
+        <p class="exp-company">TGT Solutions · Remote</p>
+        <h3 class="exp-title">Cybersecurity Analyst (Capstone)</h3>
+        <p class="exp-loc">Contract</p>
+        <ul class="exp-bullets">
+          <li>Designed and implemented a Wazuh SIEM/XDR solution for centralized log monitoring and alerting.</li>
+          <li>Configured detection rules and tuned alerts to improve visibility and reduce false positives.</li>
+          <li>Conducted security assessments and documented remediation recommendations.</li>
+          <li>Applied security best practices relevant to applications and infrastructure environments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Jun 2016 — May 2019</div>
+      <div>
+        <p class="exp-company">Step Infotech · India</p>
+        <h3 class="exp-title">Software Developer & Technical Support</h3>
+        <p class="exp-loc">Full-time</p>
+        <ul class="exp-bullets">
+          <li>Developed and maintained a .NET/C# enterprise application used across multiple client environments.</li>
+          <li>Implemented role-based access control and improved data handling processes for system security.</li>
+          <li>Improved system response time by ~30–35% through SQL query optimization and performance tuning.</li>
+          <li>Participated in development, testing, debugging, and deployment of application features.</li>
+          <li>Reduced average issue resolution time by ~20–25% through structured troubleshooting and documentation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Mar 2023 — Aug 2023</div>
+      <div>
+        <p class="exp-company">SNVA Technologies · Remote</p>
+        <h3 class="exp-title">Data Science Intern</h3>
+        <p class="exp-loc">Internship</p>
+        <ul class="exp-bullets">
+          <li>Built data pipelines using Python (Pandas, NumPy) and SQL for data cleaning and transformation.</li>
+          <li>Developed and evaluated machine learning models for classification tasks.</li>
+          <li>Created Power BI and Tableau dashboards presenting insights to stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label fade-in">Academic Background</p>
+  <h2 class="section-title fade-in">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <p class="edu-year">2025</p>
+      <h3 class="edu-deg">Post-Graduate Certificate — Cybersecurity</h3>
+      <p class="edu-school">York University · Toronto, ON</p>
+    </div>
+    <div class="edu-card fade-in">
+      <p class="edu-year">2024</p>
+      <h3 class="edu-deg">Post-Graduate Certificate — Cloud Operations</h3>
+      <p class="edu-school">York University · Toronto, ON</p>
+    </div>
+    <div class="edu-card fade-in">
+      <p class="edu-year">2015</p>
+      <h3 class="edu-deg">Bachelor of Engineering — Computer Science</h3>
+      <p class="edu-school">Anna University · India</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label fade-in">Let's Connect</p>
+  <div class="contact-inner">
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <p class="fade-in" style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-bottom:0.5rem">Open to software developer opportunities in Toronto and across Canada. Legally authorized to work — no sponsorship required.</p>
+    <div class="contact-info fade-in">
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <a href="mailto:noushy02@gmail.com">noushy02@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Phone</span>
+        <span>+1 (416) 830-4009</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Location</span>
+        <span>Toronto, ON · Open Work Permit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nousheen Fathima</p>
+  <p style="color:var(--teal);font-size:0.75rem;letter-spacing:1px;text-transform:uppercase">Software Developer · Toronto</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
